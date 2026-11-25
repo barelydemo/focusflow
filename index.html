@@ -11,7 +11,9 @@
 
 <body>
     <div class="app">
+
         <nav class="navbar">
+
             <a href="#" class="logo">Focus<span>Flow.</span></a>
 
             <div class="nav-links">
@@ -21,11 +23,13 @@
                 <a href="#insights">Insights</a>
             </div>
 
+
             <button class="profile-btn">S</button>
         </nav>
 
         <main>
             <section class="hero" id="home">
+
                 <p class="eyebrow">Your Personal Productivity Space</p>
 
                 <h1>Make today <br> <span>count.</span></h1>
@@ -38,7 +42,74 @@
                 <button class="primary-btn" id="startFocus">
                     Start Focusing
                 </button>
+
             </section>
+
+            <section class="tasks-section" id="tasks">
+
+                <div class="section-heading">
+                    <p>YOUR WORKSPACE</p>
+                    <h2>Things to get done.</h2>
+                </div>
+
+                <div class="task-container">
+
+                    <div class="task-input-area">
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What's on your mind?"
+                        >
+                        <button id="addTaskBtn">+ Add task</button>
+                    </div>
+
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div class="task-list" id="taskList">
+                        <!-- tasks will appear here dynamically -->
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="overview" id="insights">
+
+                <div class="section-heading">
+                    <p>YOUR PROGRESS</p>
+                    <h2>A little progress goes a long way.</h2>
+                </div>
+
+                <div class="stat-grid">
+
+                    <div class="stat-card">
+                        <p>Tasks completed</p>
+                        <h3 id="tasksCompleted">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Focus sessions</p>
+                        <h3 id="focusSessions">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Focus minutes</p>
+                        <h3 id="focusMinutes">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Daily progress</p>
+                        <h3 id="dailyProgress">0</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
         </main>
     </div>
 
