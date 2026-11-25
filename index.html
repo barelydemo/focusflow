@@ -1,13 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FocusFlow</title>
     <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="./src/css/components.css">
 </head>
+
 <body>
-    <h1>FocusFlow</h1>
-    <p class="tagline">Make today count.</p>
+    <div class="app">
+        <nav class="navbar">
+            <a href="#" class="logo">Focus<span>Flow.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#tasks">My Tasks</a>
+                <a href="#focus">Focus Room</a>
+                <a href="#insights">Insights</a>
+            </div>
+
+            <button class="profile-btn">S</button>
+        </nav>
+
+        <main>
+            <section class="hero" id="home">
+                <p class="eyebrow">Your Personal Productivity Space</p>
+
+                <h1>Make today <br> <span>count.</span></h1>
+
+                <p class="hero-description">
+                    A little progress is still progress.
+                    Let's make something of today.
+                </p>
+
+                <button class="primary-btn" id="startFocus">
+                    Start Focusing
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <script src="./src/js/main.js"></script>
 </body>
+
 </html>
