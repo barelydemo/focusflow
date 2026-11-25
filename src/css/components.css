@@ -209,3 +209,26 @@
 .task-list{
     margin-top: 25px;
 }
+
+.task-item{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-bottom: 1px solid #eee8f5;
+}
+
+.task-item .completed{
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.task-item button{
+    margin-left: auto;
+    padding: 8px 14px;
+    border: none;
+    background: #ffe5e9;
+    border-radius: 10px;
+    color: #b34b65;
+    cursor: pointer;
+}
