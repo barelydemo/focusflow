@@ -1,8 +1,13 @@
 const timerDisplay = document.querySelector("#timerDisplay");
+const sessionLabel = document.querySelector("#sessionLabel");
+const sessionCount = document.querySelector("#sessionCount");
+
 
 let timeLeft = 25 * 60;
 let timerInterval = null;
 
+let isFocusSession = true;
+let completedSessions = 0;
 
 //update display
 function updateTimer(){
@@ -24,7 +29,20 @@ function startTimer() {
         } else{
             clearInterval(timerInterval);
             timerInterval = null;
-            alert("Focus session complete!");
+
+            if (isFocusSession){
+                completedSessions++;
+                sessionCount.textContent = `Sessions completed: ${completedSessions}`;
+
+                isFocusSession = false;
+                timeLeft = 5*60;
+                sessionLabel.textContent = "BREAK TIME";
+            } else {
+                isFocusSession = true;
+                timeLeft = 25*60;
+                sessionLabel.textContent = "FOCUS SESSION";
+            }
+            updateTimer();
         }
     }, 1000);
 }
@@ -38,7 +56,12 @@ function pauseTimer(){
 //reset timer
 function resetTimer(){
     pauseTimer();
+
+    isFocusSession = true;
     timeLeft = 25*60;
+
+    sessionLabel.textContent = "FOCUS SESSION";
+
     updateTimer();
 }
 
