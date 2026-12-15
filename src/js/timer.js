@@ -1,7 +1,9 @@
 const timerDisplay = document.querySelector("#timerDisplay");
 const sessionLabel = document.querySelector("#sessionLabel");
 const sessionCount = document.querySelector("#sessionCount");
+const timerProgress = document.querySelector("#timerProgress");
 
+const FULL_DASH_ARRAY = 597;
 
 let timeLeft = 25 * 60;
 let timerInterval = null;
@@ -15,6 +17,12 @@ function updateTimer(){
     const seconds = timeLeft % 60;
 
     timerDisplay.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    const totalTime = isFocusSession ? 25*60 : 5*60;
+    const progress = timeLeft / totalTime;
+
+    const offset = FULL_DASH_ARRAY * (1 - progress);
+    timerProgress.style.strokeDashoffset = offset;
 }
 
 

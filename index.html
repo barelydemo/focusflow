@@ -55,11 +55,7 @@
                 <div class="task-container">
 
                     <div class="task-input-area">
-                        <input
-                            type="text"
-                            id="taskInput"
-                            placeholder="What's on your mind?"
-                        >
+                        <input type="text" id="taskInput" placeholder="What's on your mind?">
                         <button id="addTaskBtn">+ Add task</button>
                     </div>
 
@@ -85,18 +81,28 @@
                 </div>
 
                 <div class="timer-container">
-                    <p id="sessionLabel">FOCUS SESSION</p>
-                    <h3 id="timerDisplay">25:00</h3>
-                    <p id="sessionCount">Sessions completed: 0</p>
+                    <div class="timer-container">
+                        <p id="sessionLabel">FOCUS SESSION</p>
 
-                    <br>
-                    <div class="timer-buttons">
-                        <button id="startTimer">Start</button>
-                        <button id="pauseTimer">Pause</button>
-                        <button id="resetTimer">Reset</button>
+                        <div class="timer-ring">
+                            <svg viewBox="0 0 220 220">
+                                <circle class="timer-track" cx="110" cy="110" r="95"></circle>
+                                <circle class="timer-progress" id="timerProgress" cx="110" cy="110" r="95"></circle>
+                            </svg>
+
+                            <h3 id="timerDisplay">25:00</h3>
+                        </div>
+
+                        <p id="sessionCount">Sessions completed: 0</p>
+
+                        <br>
+                        <div class="timer-buttons">
+                            <button id="startTimer">Start</button>
+                            <button id="pauseTimer">Pause</button>
+                            <button id="resetTimer">Reset</button>
+                        </div>
+
                     </div>
-
-                </div>
 
             </section>
 
