@@ -314,3 +314,50 @@
     margin: 0;
     font-size: 48px;
 }
+
+/* AMBIENCE CONTROLS */
+
+.ambience-section {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid #eee8f5;
+}
+
+.ambience-section > p {
+    color: #9670d7;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.ambience-options {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.sound-btn,
+#stopSound {
+    padding: 12px 20px;
+    border: 1px solid #e5ddf2;
+    border-radius: 14px;
+    background: #faf7ff;
+    color: #655d72;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sound-btn:hover,
+.sound-btn.active {
+    background: #9670e8;
+    color: white;
+    border-color: #9670e8;
+}
+
+#stopSound {
+    background: #ffe9ed;
+    border: none;
+    color: #b34b65;
+}

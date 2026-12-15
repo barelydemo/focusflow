@@ -37,6 +37,8 @@ function startTimer() {
         } else{
             clearInterval(timerInterval);
             timerInterval = null;
+            
+            playNotification();
 
             if (isFocusSession){
                 completedSessions++;
@@ -73,9 +75,29 @@ function resetTimer(){
     updateTimer();
 }
 
+function playNotification() {
+    const audioContext = new AudioContext();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.frequency.value = 800;
+    oscillator.type = "sine";
+
+    gain.gain.value = 0.2;
+
+    oscillator.start();
+
+    oscillator.stop(audioContext.currentTime + 0.4);
+}
+
 //button events
 document.querySelector("#startTimer").addEventListener("click", startTimer);
 document.querySelector("#pauseTimer").addEventListener("click", pauseTimer);
 document.querySelector("#resetTimer").addEventListener("click", resetTimer);
+document.addEventListener("click", playNotification, {once: true});
 
 updateTimer();
