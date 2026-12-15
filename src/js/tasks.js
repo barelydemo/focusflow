@@ -1,9 +1,11 @@
+import { saveTasks, loadTasks } from "./storage.js";
+
 const taskInput = document.querySelector("#taskInput");
 const addTaskBtn = document.querySelector("#addTaskBtn");
 const taskList = document.querySelector("#taskList");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-let tasks = [];
+let tasks = loadTasks();
 let currentFilter = "all";
 
 // add task
@@ -22,7 +24,7 @@ function addTask() {
     };
 
     tasks.push(task);
-
+    saveTasks(tasks);
     renderTasks();
 
     taskInput.value = "";
@@ -66,6 +68,7 @@ function renderTasks() {
         // complete task
         checkbox.addEventListener("change", function () {
             task.completed = checkbox.checked;
+            saveTasks(tasks);
             renderTasks();
         });
 
@@ -74,6 +77,7 @@ function renderTasks() {
             tasks = tasks.filter(function (item) {
                 return item.id !== task.id;
             });
+            saveTasks(tasks);
             renderTasks();
         });
 
@@ -100,3 +104,5 @@ filterButtons.forEach(function (button) {
 
 // add button event
 addTaskBtn.addEventListener("click", addTask);
+
+renderTasks();
