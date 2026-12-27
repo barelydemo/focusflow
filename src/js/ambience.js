@@ -1,6 +1,4 @@
-
 let currentAudio = null;
-let fadeInterval = null;
 
 const soundButtons = document.querySelectorAll(".sound-btn");
 const stopSoundBtn = document.querySelector("#stopSound");
@@ -8,70 +6,91 @@ const volumeSlider = document.querySelector("#volumeSlider");
 const volumeValue = document.querySelector("#volumeValue");
 
 const sounds = {
-    rain: "./assets/audio/rain.mp3",
-    fireplace: "./assets/audio/fireplace.mp3",
-    forest: "./assets/audio/forest.mp3",
-    "white-noise": "./assets/audio/white-noise.mp3"
+    rain: "./assests/audio/rain.mp3",
+    fireplace: "./assests/audio/fireplace.mp3",
+    forest: "./assests/audio/forest.mp3",
+    "white-noise": "./assests/audio/white-noise.mp3"
 };
 
-function fadeOut(audio, callback) {
-    clearInterval(fadeInterval);
+// one Audio per sound, created on first use and then reused
+const players = {};
 
-    fadeInterval = setInterval(() => {
-        if (audio.volume > 0.05) {
-            audio.volume = Math.max(0, audio.volume - 0.05);
+function getPlayer(soundName) {
+    if (!players[soundName]) {
+        players[soundName] = new Audio(sounds[soundName]);
+        players[soundName].loop = true;
+        players[soundName].volume = 0;
+    }
+
+    return players[soundName];
+}
+
+function getVolume() {
+    return volumeSlider.value / 100;
+}
+
+function setActiveButton(activeButton) {
+    soundButtons.forEach(btn => btn.classList.toggle("active", btn === activeButton));
+}
+
+// each audio keeps its own fade timer, so two sounds can fade at the same time
+function fadeTo(audio, targetVolume, onDone) {
+    clearInterval(audio.fadeTimer);
+
+    audio.fadeTimer = setInterval(() => {
+        const difference = targetVolume - audio.volume;
+
+        if (Math.abs(difference) > 0.05) {
+            audio.volume += Math.sign(difference) * 0.05;
         } else {
-            clearInterval(fadeInterval);
-            audio.pause();
-            callback();
+            clearInterval(audio.fadeTimer);
+            audio.volume = targetVolume;
+            if (onDone) onDone();
         }
     }, 100);
 }
 
-function playSound(soundName, button) {
-    if (currentAudio) {
-        const oldAudio = currentAudio;
+function stopSound() {
+    if (!currentAudio) return;
 
-        fadeOut(oldAudio, () => {
-            startNewSound(soundName, button);
-        });
+    const oldAudio = currentAudio;
+    currentAudio = null;
 
-        return;
-    }
-
-    startNewSound(soundName, button);
+    setActiveButton(null);
+    fadeTo(oldAudio, 0, () => oldAudio.pause());
 }
 
-function startNewSound(soundName, button) {
-    currentAudio = new Audio(sounds[soundName]);
-    currentAudio.loop = true;
-    currentAudio.volume = 0;
+function playSound(soundName, button) {
+    // the old sound fades out while the new one fades in
+    stopSound();
 
-    currentAudio.play().then(() => {
-        soundButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
+    const audio = getPlayer(soundName);
+    clearInterval(audio.fadeTimer);
 
-        const targetVolume = volumeSlider.value / 100;
+    currentAudio = audio;
+    setActiveButton(button);
 
-        clearInterval(fadeInterval);
-
-        fadeInterval = setInterval(() => {
-            if (currentAudio.volume < targetVolume) {
-                currentAudio.volume = Math.min(
-                    targetVolume,
-                    currentAudio.volume + 0.05
-                );
-            } else {
-                clearInterval(fadeInterval);
-            }
-        }, 100);
+    audio.play().then(() => {
+        // user may have stopped or switched while it was loading
+        if (currentAudio === audio) fadeTo(audio, getVolume());
     }).catch(error => {
+        // switching before a sound has loaded cancels it, that is fine
+        if (error.name === "AbortError") return;
+
         console.error("Audio playback failed:", error);
+
+        if (currentAudio === audio) {
+            currentAudio = null;
+            setActiveButton(null);
+        }
     });
 }
 
 soundButtons.forEach(button => {
     button.addEventListener("click", () => {
+        // already playing this one
+        if (currentAudio && button.classList.contains("active")) return;
+
         playSound(button.dataset.sound, button);
     });
 });
@@ -80,17 +99,9 @@ volumeSlider.addEventListener("input", () => {
     volumeValue.textContent = `${volumeSlider.value}%`;
 
     if (currentAudio) {
-        currentAudio.volume = volumeSlider.value / 100;
+        clearInterval(currentAudio.fadeTimer);
+        currentAudio.volume = getVolume();
     }
 });
 
-stopSoundBtn.addEventListener("click", () => {
-    if (currentAudio) {
-        const audio = currentAudio;
-        currentAudio = null;
-
-        fadeOut(audio, () => {
-            soundButtons.forEach(btn => btn.classList.remove("active"));
-        });
-    }
-});
+stopSoundBtn.addEventListener("click", stopSound);

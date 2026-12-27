@@ -7,6 +7,10 @@ const FULL_DASH_ARRAY = 597;
 
 let timeLeft = 25 * 60;
 let timerInterval = null;
+let endTime = 0;
+
+const alarmSound = new Audio("./assests/audio/alarm.mp3");
+alarmSound.preload = "auto";
 
 let isFocusSession = true;
 let completedSessions = 0;
@@ -30,15 +34,21 @@ function updateTimer(){
 function startTimer() {
     if (timerInterval !== null) return;
 
+    stopAlarm();
+
+    // use the real clock, because browsers slow down setInterval in background tabs
+    endTime = Date.now() + timeLeft * 1000;
+
     timerInterval = setInterval(function() {
+        timeLeft = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+
         if (timeLeft > 0){
-            timeLeft--;
             updateTimer();
         } else{
             clearInterval(timerInterval);
             timerInterval = null;
             
-            playNotification();
+            playAlarm();
 
             if (isFocusSession){
                 completedSessions++;
@@ -59,6 +69,7 @@ function startTimer() {
 
 //pause timer
 function pauseTimer(){
+    stopAlarm();
     clearInterval(timerInterval);
     timerInterval = null;
 }
@@ -75,29 +86,21 @@ function resetTimer(){
     updateTimer();
 }
 
-function playNotification() {
-    const audioContext = new AudioContext();
+//alarm
+function playAlarm() {
+    alarmSound.currentTime = 0;
+    alarmSound.play().catch(error => {
+        console.error("Alarm playback failed:", error);
+    });
+}
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.frequency.value = 800;
-    oscillator.type = "sine";
-
-    gain.gain.value = 0.2;
-
-    oscillator.start();
-
-    oscillator.stop(audioContext.currentTime + 0.4);
+function stopAlarm() {
+    alarmSound.pause();
 }
 
 //button events
 document.querySelector("#startTimer").addEventListener("click", startTimer);
 document.querySelector("#pauseTimer").addEventListener("click", pauseTimer);
 document.querySelector("#resetTimer").addEventListener("click", resetTimer);
-document.addEventListener("click", playNotification, {once: true});
 
 updateTimer();
